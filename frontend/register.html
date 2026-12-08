@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Registration | Kisii University Welfare Chama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="register">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KU</span>
+        <div>
+          <strong>Kisii University Staff</strong>
+          <small>Welfare &amp; Merry-Go-Round Chama</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html" class="active">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="card">
+        <h2>New Kisii University Staff Registration</h2>
+        <p class="muted">
+          Pay the one-time <strong>KES 2,000</strong> registration fee via <strong>M-Pesa</strong> or
+          <strong>Bank Transfer</strong> (no cash). Your account stays <strong>Pending</strong> until Admin confirms
+          payment and approves your membership.
+        </p>
+
+        <div id="registerAlert" class="alert hidden"></div>
+
+        <form id="registerForm" class="form-grid">
+          <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" name="full_name" placeholder="e.g. Dr. Jane Moraa" required />
+          </div>
+
+          <div class="form-group">
+            <label for="staff_id">Staff ID *</label>
+            <input type="text" id="staff_id" name="staff_id" placeholder="e.g. KU-STF-1042" required />
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <input type="text" id="department" name="department" placeholder="e.g. Computing &amp; Informatics" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="e.g. jmoraa@kisiiuniversity.ac.ke" required />
+          </div>
+
+          <div class="form-group">
+            <label for="date_joined_university">Date Joined University *</label>
+            <input type="date" id="date_joined_university" name="date_joined_university" required />
+          </div>
+
+          <div class="form-section-title full-span">Next of Kin</div>
+
+          <div class="form-group">
+            <label for="next_of_kin_name">Next of Kin Name *</label>
+            <input type="text" id="next_of_kin_name" name="next_of_kin_name" placeholder="Full Name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="next_of_kin_phone">Next of Kin Phone *</label>
+            <input type="tel" id="next_of_kin_phone" name="next_of_kin_phone" placeholder="e.g. 0722000111" required />
+          </div>
+
+          <div class="form-group full-span">
+            <label for="next_of_kin_relationship">Next of Kin Relationship (Optional)</label>
+            <input type="text" id="next_of_kin_relationship" name="next_of_kin_relationship" placeholder="e.g. Spouse, Parent, Sibling" />
+          </div>
+
+          <div class="form-section-title full-span">Password &amp; Merry-Go-Round Option</div>
+
+          <div class="form-group">
+            <label for="password">Password (min 6 characters) *</label>
+            <input type="password" id="password" name="password" minlength="6" required />
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password *</label>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required />
+          </div>
+
+          <div class="form-group full-span checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="merry_go_round_opt_in" name="merry_go_round_opt_in" />
+              <span>Join Merry-Go-Round? (Yes/No &mdash; Optional <strong>KES 1,000 / month</strong>, FIFO queue by join date)</span>
+            </label>
+          </div>
+
+          <div class="form-section-title full-span">KES 2,000 Registration Fee Payment (Cashless Only)</div>
+
+          <div class="form-group">
+            <label for="payment_method">Payment Method *</label>
+            <select id="payment_method" name="payment_method" required>
+              <option value="">Select M-Pesa or Bank Transfer</option>
+              <option value="M-Pesa">M-Pesa</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transaction_code">Transaction Code *</label>
+            <input type="text" id="transaction_code" name="transaction_code" placeholder="e.g. QJK82L90MP" required />
+          </div>
+
+          <div class="full-span">
+            <button type="submit" class="btn btn-primary btn-block">Submit Registration &amp; Pay KES 2,000</button>
+          </div>
+        </form>
+
+        <p class="auth-footer">
+          Already a member? <a href="login.html">Login with Staff ID</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

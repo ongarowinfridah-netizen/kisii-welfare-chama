@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Kisii University Welfare Chama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KU</span>
+        <div>
+          <strong>Kisii University Staff</strong>
+          <small>Welfare &amp; Merry-Go-Round Chama</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html" class="active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container auth-box">
+      <div class="card">
+        <h2>Staff &amp; Admin Login</h2>
+        <p class="muted">Enter your <strong>Staff ID</strong> (or Email / Member No.) and password to access your portal.</p>
+
+        <div id="loginAlert" class="alert hidden"></div>
+
+        <form id="loginForm" class="stack-form">
+          <div class="form-group">
+            <label for="identifier">Staff ID (or Email / Member No.) *</label>
+            <input type="text" id="identifier" name="identifier" placeholder="e.g. KU-STF-1042 or WEL-001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <p class="auth-footer">
+          New Kisii University staff? <a href="register.html">Register here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

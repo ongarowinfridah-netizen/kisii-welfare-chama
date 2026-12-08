@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Dashboard | Kisii University Welfare Chama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="dashboard">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KU</span>
+        <div>
+          <strong>Kisii University Staff</strong>
+          <small>Member Portal</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <span id="memberBadge" class="badge badge-neutral">Loading...</span>
+        <a href="admin.html" id="adminShortcut" class="hidden">Admin Panel</a>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="pendingBanner" class="alert alert-warning hidden"></div>
+      <div id="dashboardAlert" class="alert hidden"></div>
+
+      <!-- Profile Header & KPIs -->
+      <section class="profile-header card">
+        <div>
+          <h2 id="welcomeName">Welcome</h2>
+          <p class="muted" id="profileMeta">Loading profile...</p>
+        </div>
+        <div class="status-pill-wrap">
+          <span id="accountStatusBadge" class="badge">Pending</span>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="card kpi-card">
+          <small>Total Welfare Contributed</small>
+          <strong id="kpiWelfareTotal">KES 0</strong>
+          <span id="kpiWelfareMonths" class="muted">0 confirmed months</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Merry-Go-Round Contributed</small>
+          <strong id="kpiMgrTotal">KES 0</strong>
+          <span id="kpiMgrStatus" class="muted">Not opted in</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Welfare Benefit Claims</small>
+          <strong id="kpiClaimsCount">0</strong>
+          <span class="muted">Submitted applications</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Next Meeting (Last Sunday)</small>
+          <strong id="kpiNextMeeting">&mdash;</strong>
+          <span class="muted">Online General Meeting</span>
+        </div>
+      </section>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-contributions">Contributions &amp; Payments</button>
+        <button type="button" class="tab-btn" data-tab="tab-mgr">Merry-Go-Round (FIFO)</button>
+        <button type="button" class="tab-btn" data-tab="tab-welfare">Welfare Benefits</button>
+        <button type="button" class="tab-btn" data-tab="tab-meetings">Monthly Meetings</button>
+      </div>
+
+      <!-- Tab 1: Contributions -->
+      <section id="tab-contributions" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Submit Monthly Contribution</h3>
+            <p class="muted">
+              Welfare is <strong>KES 500/month</strong> (compulsory). Merry-Go-Round is <strong>KES 1,000/month</strong> (optional).
+              Only M-Pesa and Bank Transfer are accepted.
+            </p>
+            <form id="contributionForm" class="stack-form">
+              <div class="form-group">
+                <label for="contribCategory">Contribution Type *</label>
+                <select id="contribCategory" required>
+                  <option value="welfare">Monthly Welfare (KES 500)</option>
+                  <option value="merry_go_round">Merry-Go-Round Chama (KES 1,000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contribMonth">Contribution Month *</label>
+                <input type="month" id="contribMonth" required />
+              </div>
+              <div class="form-group">
+                <label for="contribMethod">Payment Method (No Cash) *</label>
+                <select id="contribMethod" required>
+                  <option value="M-Pesa">M-Pesa</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contribCode">Transaction Reference Code *</label>
+                <input type="text" id="contribCode" placeholder="e.g. QKL92AB34C" required />
+              </div>
+              <button type="submit" class="btn btn-primary" id="submitContribBtn">Submit Contribution</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>My Payment &amp; Contribution History</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Month</th>
+                    <th>Amount</th>
+                    <th>Method &amp; Code</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="myPaymentsBody">
+                  <tr><td colspan="5" class="muted">Loading payments...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Merry-Go-Round -->
+      <section id="tab-mgr" class="tab-panel">
+        <div class="card mgr-banner">
+          <div>
+            <h3>Optional Merry-Go-Round Chama (KES 1,000 / month)</h3>
+            <p class="muted" id="mgrOptInDesc">
+              Participants are paid sequentially using a First-In-First-Out (FIFO) queue based on join date.
+            </p>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" id="toggleMgrBtn" class="btn btn-primary">Opt In to Merry-Go-Round</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>FIFO Queue &mdash; Cycle <span id="mgrCycleNum">1</span></h3>
+            <p class="muted" id="mgrNextSummary">Loading queue...</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Member</th>
+                    <th>Joined</th>
+                    <th>Cycle Status</th>
+                  </tr>
+                </thead>
+                <tbody id="mgrQueueBody">
+                  <tr><td colspan="4" class="muted">Loading queue...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Recent Merry-Go-Round Payouts</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cycle</th>
+                    <th>Recipient</th>
+                    <th>Amount</th>
+                    <th>Method &amp; Code</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="mgrPayoutsBody">
+                  <tr><td colspan="5" class="muted">Loading payouts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Welfare Benefits -->
+      <section id="tab-welfare" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Apply for Welfare Benefit</h3>
+            <p class="muted">Select benefit type and relationship; the official benefit amount is auto-calculated.</p>
+            <form id="welfareForm" class="stack-form">
+              <div class="form-group">
+                <label for="welfareType">Benefit Type *</label>
+                <select id="welfareType" required>
+                  <option value="">Select benefit type</option>
+                  <option value="Member Death">Member Death (KES 50,000)</option>
+                  <option value="Nuclear Family Death">Nuclear Family Death (KES 30,000)</option>
+                  <option value="Extended Family Death">Extended Family Death (KES 15,000)</option>
+                  <option value="Member Serious Hospitalisation">Member Serious Hospitalisation (KES 20,000)</option>
+                  <option value="Nuclear Family Serious Hospitalisation">Nuclear Family Serious Hospitalisation (KES 12,000)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="welfareRelationship">Relationship *</label>
+                <select id="welfareRelationship" required>
+                  <option value="">Select benefit type first</option>
+                </select>
+              </div>
+
+              <div class="calc-box">
+                <span>Auto-Calculated Benefit Amount:</span>
+                <strong id="calculatedBenefitAmount">KES 0</strong>
+              </div>
+
+              <div class="form-group">
+                <label for="affectedPersonName">Affected Person Full Name *</label>
+                <input type="text" id="affectedPersonName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="welfareDescription">Details / Hospital or Incident Summary *</label>
+                <textarea id="welfareDescription" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="proofFile">Upload Supporting Proof (PDF, JPG, PNG, DOC)</label>
+                <input type="file" id="proofFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt" />
+              </div>
+
+              <div class="form-group">
+                <label for="proofReference">Or Proof Document Reference / Link</label>
+                <input type="text" id="proofReference" placeholder="e.g. Burial Permit No. / Hospital Discharge Ref" />
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submitWelfareBtn">Submit Welfare Application</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>My Welfare Applications</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Benefit &amp; Relation</th>
+                    <th>Amount</th>
+                    <th>Proof</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="myWelfareBody">
+                  <tr><td colspan="4" class="muted">Loading claims...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Monthly Meetings -->
+      <section id="tab-meetings" class="tab-panel">
+        <div class="card">
+          <h3>Monthly Online Meetings (Every Last Sunday)</h3>
+          <p class="muted">Join the meeting online, mark your attendance or submit an apology, and view official minutes.</p>
+          <div id="memberMeetingsList" class="meetings-grid">
+            <p class="muted">Loading meetings...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

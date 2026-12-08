@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisii University Staff Welfare &amp; Merry-Go-Round Chama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="index">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KU</span>
+        <div>
+          <strong>Kisii University Staff</strong>
+          <small>Welfare &amp; Merry-Go-Round Chama</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Kisii University Staff Community</span>
+          <h1>Staff Welfare &amp; Merry-Go-Round Chama</h1>
+          <p class="hero-lead">
+            Standing together in times of bereavement and serious hospitalisation while building financial
+            solidarity through an optional FIFO Merry-Go-Round. 100% online and cashless.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-gold">Register as Staff</a>
+            <a href="login.html" class="btn btn-outline">Member / Admin Login</a>
+          </div>
+        </div>
+
+        <!-- Next Meeting Card -->
+        <div class="card hero-card" id="homeNextMeetingCard">
+          <div class="card-badge-row">
+            <span class="badge badge-gold">Next Online Meeting</span>
+            <span class="badge badge-success">Every Last Sunday</span>
+          </div>
+          <h3 id="homeMeetingTitle">Monthly Staff Welfare &amp; Chama Meeting</h3>
+          <ul class="snapshot-list">
+            <li><span>Date (Last Sunday)</span><strong id="homeMeetingDate">Loading...</strong></li>
+            <li><span>Time</span><strong id="homeMeetingTime">3:00 PM EAT</strong></li>
+            <li><span>Platform</span><strong id="homeMeetingPlatform">Google Meet / Zoom</strong></li>
+            <li><span>Agenda</span><strong id="homeMeetingAgenda">Welfare &amp; Merry-Go-Round Updates</strong></li>
+          </ul>
+          <a href="login.html" class="btn btn-primary btn-block">Sign In to Join &amp; Mark Attendance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / How to Join -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How to Join &amp; Chama Rules</h2>
+        <div class="grid-3">
+          <div class="card step-card">
+            <span class="step-num">Step 1</span>
+            <h4>Register &amp; Pay KES 2,000</h4>
+            <p>
+              Fill the online staff registration form with your Staff ID, Department, University Join Date,
+              Next of Kin, and pay the one-time <strong>KES 2,000</strong> registration fee via
+              <strong>M-Pesa</strong> or <strong>Bank Transfer</strong> (no cash).
+            </p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">Step 2</span>
+            <h4>Admin Verification &amp; WEL-No.</h4>
+            <p>
+              Your account remains <strong>Pending</strong> until Admin confirms your transaction code and approves
+              your membership, issuing your unique Member Number (e.g. <code>WEL-001</code>).
+            </p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">Step 3</span>
+            <h4>Monthly Contributions</h4>
+            <p>
+              Contribute <strong>KES 500/month</strong> (compulsory Welfare for all members) and optionally join the
+              <strong>Merry-Go-Round (KES 1,000/month)</strong> paid in FIFO order by join date.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welfare Benefits Schedule -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Welfare Benefits Schedule</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benefit Category</th>
+                <th>Eligible Relationships</th>
+                <th>Benefit Amount (KES)</th>
+              </tr>
+            </thead>
+            <tbody id="homeBenefitsBody">
+              <tr>
+                <td>Member Death</td>
+                <td>Self (Member)</td>
+                <td><strong>KES 50,000</strong></td>
+              </tr>
+              <tr>
+                <td>Nuclear Family Death</td>
+                <td>Spouse, Child, Parent</td>
+                <td><strong>KES 30,000</strong></td>
+              </tr>
+              <tr>
+                <td>Extended Family Death</td>
+                <td>Sibling, Grandparent, Uncle, Aunt, Cousin, In-law</td>
+                <td><strong>KES 15,000</strong></td>
+              </tr>
+              <tr>
+                <td>Member Serious Hospitalisation</td>
+                <td>Self (Member)</td>
+                <td><strong>KES 20,000</strong></td>
+              </tr>
+              <tr>
+                <td>Nuclear Family Serious Hospitalisation</td>
+                <td>Spouse, Child, Parent</td>
+                <td><strong>KES 12,000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section">
+      <div class="container">
+        <div class="card payment-banner">
+          <div>
+            <h3>100% Online &amp; Cashless Operations</h3>
+            <p class="muted">
+              Only M-Pesa and Bank Transfer payments are accepted. Apply for welfare benefits, RSVP for Last-Sunday
+              meetings, and track your Merry-Go-Round turn anytime.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-primary">Register Now</a>
+            <a href="login.html" class="btn btn-outline">Member Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Kisii University Staff Welfare &amp; Merry-Go-Round Chama. Green &amp; Gold Solidarity.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

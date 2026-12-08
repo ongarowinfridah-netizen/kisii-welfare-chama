@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Center | Kisii University Welfare Chama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KU</span>
+        <div>
+          <strong>Kisii University Staff</strong>
+          <small>Admin Control Center</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <span id="adminBadge" class="badge badge-success">Admin</span>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="adminAlert" class="alert hidden"></div>
+
+      <!-- Admin KPIs -->
+      <section class="kpi-grid">
+        <div class="card kpi-card">
+          <small>Staff Members</small>
+          <strong id="admTotalMembers">0</strong>
+          <span id="admMemberBreakdown" class="muted">0 active / 0 pending</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Pending Payments</small>
+          <strong id="admPendingPayments">0</strong>
+          <span class="muted">Awaiting confirmation</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Welfare Fund Balance</small>
+          <strong id="admWelfareBalance">KES 0</strong>
+          <span id="admWelfareSub" class="muted">Collected minus disbursed</span>
+        </div>
+        <div class="card kpi-card">
+          <small>Pending Welfare Claims</small>
+          <strong id="admPendingWelfare">0</strong>
+          <span class="muted">Awaiting approval</span>
+        </div>
+      </section>
+
+      <!-- Admin Tabs -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="adm-members">1. Approve Members</button>
+        <button type="button" class="tab-btn" data-tab="adm-payments">2. Confirm Payments</button>
+        <button type="button" class="tab-btn" data-tab="adm-welfare">3. Welfare Claims</button>
+        <button type="button" class="tab-btn" data-tab="adm-mgr">4. Merry-Go-Round Pay Next</button>
+        <button type="button" class="tab-btn" data-tab="adm-meetings">5. Meetings &amp; Minutes</button>
+      </div>
+
+      <!-- Tab 1: Members -->
+      <section id="adm-members" class="tab-panel active">
+        <div class="card">
+          <h3>Registered Staff Members</h3>
+          <p class="muted">
+            Approving a member auto-generates their Member Number (<code>WEL-001</code>).
+            Confirming their KES 2,000 registration payment activates the account.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member No.</th>
+                  <th>Staff Details</th>
+                  <th>Joined Univ. &amp; Next of Kin</th>
+                  <th>Reg. Payment (KES 2,000)</th>
+                  <th>Status</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admMembersBody">
+                <tr><td colspan="6" class="muted">Loading members...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Payments -->
+      <section id="adm-payments" class="tab-panel">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Online Payments Verification (M-Pesa &amp; Bank Transfer Only)</h3>
+              <p class="muted">Confirm or reject cashless payment submissions.</p>
+            </div>
+            <select id="paymentStatusFilter" class="compact-select">
+              <option value="All">All Payments</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Payment Type</th>
+                  <th>Amount</th>
+                  <th>Method &amp; Code</th>
+                  <th>Status</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admPaymentsBody">
+                <tr><td colspan="6" class="muted">Loading payments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Welfare Claims -->
+      <section id="adm-welfare" class="tab-panel">
+        <div class="card">
+          <h3>Welfare Benefit Applications</h3>
+          <p class="muted">Review uploaded proof and approve or reject auto-calculated welfare benefit claims.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Benefit Type &amp; Relation</th>
+                  <th>Amount</th>
+                  <th>Details &amp; Proof</th>
+                  <th>Status</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admWelfareBody">
+                <tr><td colspan="6" class="muted">Loading welfare requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Merry-Go-Round Pay Next -->
+      <section id="adm-mgr" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Merry-Go-Round &mdash; Pay Next (FIFO)</h3>
+            <div id="admMgrNextCard" class="highlight-box">
+              <p class="muted">Loading next recipient...</p>
+            </div>
+            <form id="payNextForm" class="stack-form">
+              <div class="form-group">
+                <label for="payNextMethod">Payout Method (No Cash) *</label>
+                <select id="payNextMethod" required>
+                  <option value="M-Pesa">M-Pesa</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="payNextCode">Payout Transaction Code *</label>
+                <input type="text" id="payNextCode" placeholder="e.g. MGRPAY9012" required />
+              </div>
+              <div class="form-group">
+                <label for="payNextAmount">Payout Amount (KES)</label>
+                <input type="number" id="payNextAmount" min="1" required />
+              </div>
+              <div class="form-group">
+                <label for="payNextNotes">Notes (Optional)</label>
+                <input type="text" id="payNextNotes" placeholder="e.g. December 2026 Cycle Payout" />
+              </div>
+              <button type="submit" class="btn btn-primary" id="payNextBtn">Pay Next Recipient</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>FIFO Queue (Ordered by Join Date)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Member</th>
+                    <th>Joined Date</th>
+                    <th>Cycle Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admMgrQueueBody">
+                  <tr><td colspan="4" class="muted">Loading queue...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <h3>Payout History</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cycle</th>
+                  <th>Recipient</th>
+                  <th>Amount</th>
+                  <th>Method &amp; Code</th>
+                  <th>Paid By</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="admMgrPayoutsBody">
+                <tr><td colspan="6" class="muted">Loading payout history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Meetings & Minutes -->
+      <section id="adm-meetings" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Schedule Monthly Online Meeting</h3>
+            <p class="muted">Meetings are automatically scheduled on the <strong>Last Sunday</strong> of the chosen month.</p>
+            <form id="createMeetingForm" class="stack-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="meetingYear">Year *</label>
+                  <input type="number" id="meetingYear" min="2024" max="2035" required />
+                </div>
+                <div class="form-group">
+                  <label for="meetingMonth">Month *</label>
+                  <select id="meetingMonth" required>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="calc-box">
+                <span>Auto-Calculated Last Sunday:</span>
+                <strong id="autoLastSunday">&mdash;</strong>
+              </div>
+
+              <div class="form-group">
+                <label for="meetingTitle">Meeting Title</label>
+                <input type="text" id="meetingTitle" placeholder="e.g. December 2026 General Chama Meeting" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="meetingTime">Time *</label>
+                  <input type="time" id="meetingTime" value="15:00" required />
+                </div>
+                <div class="form-group">
+                  <label for="meetingPlatform">Platform *</label>
+                  <select id="meetingPlatform" required>
+                    <option value="Google Meet">Google Meet</option>
+                    <option value="Zoom">Zoom</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="meetingLink">Google Meet / Zoom Link *</label>
+                <input type="url" id="meetingLink" placeholder="https://meet.google.com/xxx-xxxx-xxx" required />
+              </div>
+
+              <div class="form-group">
+                <label for="meetingAgenda">Agenda *</label>
+                <textarea id="meetingAgenda" rows="3" placeholder="1. Welfare update&#10;2. Merry-Go-Round payout&#10;3. AOB" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Create Last-Sunday Meeting</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Scheduled Meetings &amp; Upload Minutes</h3>
+            <div id="admMeetingsList" class="meetings-stack">
+              <p class="muted">Loading meetings...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
